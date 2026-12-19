@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Когнитивный тест при массовом найме · демонстрация</title>
+<meta name="description" content="Учебный проект: короткая проверка внимательности и обучаемости кандидата. Демонстрационная версия MVP.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23444'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f1f1ef;--surf:#fff;--ink:#1d1d1d;--mut:#666;--line:#b5b5b2;--gray:#dcdcd9;--dark:#444;--g:#3f8f55;--y:#c99a1c;--r:#b8453d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surf)}header b{font-size:17px}.sub{color:var(--mut);font-size:13px;margin-top:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tab,.btn{font:inherit;border:1.5px solid var(--dark);background:var(--surf);color:var(--ink);padding:9px 13px;border-radius:6px;cursor:pointer}
+.tab.on,.btn.pri{background:var(--dark);color:var(--surf)}.btn:disabled{opacity:.4;cursor:default}.btn.big{width:100%;padding:16px;font-size:18px}.btn.sm{padding:5px 9px;font-size:14px}
+main{padding:12px 16px 32px}.desk{max-width:1100px;margin:0 auto;border:1.5px solid var(--line);background:var(--surf);padding:18px;border-radius:6px}
+.phone{width:420px;max-width:100%;min-height:640px;margin:0 auto;border:2px solid var(--dark);border-radius:22px;background:var(--surf);padding:18px;display:flex;flex-direction:column;gap:14px}
+.phone.tab{width:760px;border-radius:14px}
+.box{background:var(--gray);border:1.5px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:10px;text-align:center}.h120{min-height:110px}
+h2{margin:2px 0;font-size:22px}h3{margin:0 0 10px;font-size:17px}.ph{color:var(--mut);font-size:16px}.sp{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}.chk input{width:24px;height:24px;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{font:inherit;font-size:20px;padding:22px 6px;border:1.5px solid var(--line);background:var(--gray);color:var(--ink);border-radius:6px;cursor:pointer}.tile.sel,.shape.sel{outline:3px solid var(--dark)}
+.shape{font-size:34px;padding:18px;border:1.5px solid var(--line);background:var(--gray);color:var(--ink);border-radius:6px;cursor:pointer}.row3{display:flex;gap:10px;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}.tag{display:inline-block;font-size:12px;border:1.5px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--mut)}
+.score{display:flex;gap:18px;align-items:center;margin:12px 0}.big-dot{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex:none}
+.bar{height:14px;background:var(--gray);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--dark)}
+.line3{display:grid;grid-template-columns:170px 1fr 120px;gap:10px;align-items:center;margin:8px 0;max-width:640px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.note{margin-top:12px;font-size:13px;color:var(--mut)}.wrap{overflow-x:auto}
+input[type=text],input[type=password],select,textarea{font:inherit;padding:8px;border:1.5px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:80px}.f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.err{color:var(--r);font-size:14px;margin-top:8px}.ok{color:var(--g)}
+.banner{margin:10px 16px;padding:8px 12px;border:1.5px dashed var(--line);border-radius:6px;font-size:13px;color:var(--mut)}
+.legend{font-size:14px;margin-top:10px;display:grid;gap:4px}
+.notref{font-size:14px;font-weight:600;color:var(--r);margin-top:3px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}.steps li{background:var(--gray);border:1.5px solid var(--line);border-radius:6px;padding:12px}.steps span{display:block;font-size:16px;color:#4a4a4a;margin-top:2px}
+.steps li{counter-increment:st}.steps b::before{content:counter(st) " · "}.funnel{columns:2;max-width:680px;margin:6px 0 12px}
+@media(max-width:640px){
+ main{padding:10px 8px 24px}.desk{padding:14px 12px}.phone{border:0;border-radius:0;min-height:calc(100vh - 110px);padding:8px}
+ .line3{grid-template-columns:1fr auto;gap:4px 10px}.line3 .bar{grid-column:1/3;grid-row:2}
+ .cards,.cards tbody{display:block}.cards tr:first-child{display:none}.cards tr{display:block;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:10px}
+ .cards td{display:block;border:0;padding:4px 0}.cards td:empty{display:none}.funnel{columns:1}
+}
+.btn,.tile,.shape,.tab{touch-action:manipulation}
+.cards select,.cards td .btn{margin:2px 0}
+@media(max-width:640px){header{padding:10px 12px}header b{font-size:16px}nav{gap:5px;margin-top:8px}nav .tab{font-size:14px;padding:8px 9px}.banner{margin:8px;padding:6px 10px}}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00707f;outline-offset:2px}
+a.btn{text-decoration:none;display:inline-block}
+.home{max-width:760px}.home p{margin:0 0 12px}.home .acts .btn{padding:13px 18px}
+.home ol{margin:16px 0 0;padding-left:22px}.home li{margin:6px 0}
+.banner{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.demo{border-top:1.5px dashed var(--line);padding-top:12px;font-size:14px;color:var(--mut)}.demo .btn{margin-top:8px;width:100%;text-align:center}
+</style></head><body>
+<header><b>Когнитивный тест при массовом найме</b><div class="sub" id="ver"></div><nav id="nav"></nav></header>
+<div class="banner" id="banner" style="display:none"></div>
+<main id="app"></main>
+<script>
+/* === ОБЩЕЕ ЯДРО: правила расчёта и состояния проверки === */
+var MVP = {
+  BUILD: 'mvp-build-03',
+  RULES: 'rules-mvp-03',
+  SHADOW: false,                      // true = теневой режим пилота: рекрутер и начальник смены не видят результат
+  HOURS: 72,                          // срок действия ссылки
+  AREAS: ['Склад', 'Производство'],
+  ZONES: { attention: 'Контроль качества', memory: 'Нарезка и фасовка', reaction: 'Сборка' },
+  MODE: 'Стажировка с наставником',
+  NAMES: { attention: 'внимательность', memory: 'запоминание инструкции', reaction: 'скорость реакции' },
+  WEAK: 50                            // ориентир слабого задания при зелёном статусе (экспертный)
+};
+
+/* Балл считается только из сырых ответов; присланное поле score не используется. */
+function mvpScore(tasks) {
+  if (!Array.isArray(tasks) || tasks.length !== 3) return null;
+  var by = {}, i, t;
+  for (i = 0; i < 3; i++) { t = tasks[i]; if (!t || !MVP.ZONES[t.id] || by[t.id]) return null; by[t.id] = t; }
+  var num = function (v, a, b) { return typeof v === 'number' && isFinite(v) && v >= a && v <= b; };
+  var whole = function (v, a, b) { return num(v, a, b) && Math.floor(v) === v; };
+  var part = function (acc, ms, fast, slow) {
+    var s = ms <= fast ? 1 : ms >= slow ? 0 : 1 - (ms - fast) / (slow - fast);
+    return Math.round(acc * 70 + s * 30);
+  };
+  var A = by.attention, M = by.memory, R = by.reaction, DAY = 864e5;
+  if (!whole(A.correct, 0, 1) || !num(A.timeMs, 0, DAY)) return null;
+  if (!whole(M.correct, 0, 3) || !num(M.timeMs, 0, DAY)) return null;
+  if (!Array.isArray(R.attempts) || R.attempts.length !== 3 || !whole(R.early, 0, 1e4)) return null;
+  for (i = 0; i < 3; i++) if (!num(R.attempts[i], 0, DAY)) return null;
+  var avg = (R.attempts[0] + R.attempts[1] + R.attempts[2]) / 3;
+  var speed = avg <= 400 ? 100 : avg >= 1200 ? 0 : Math.round(100 * (1200 - avg) / 800);
+  var out = [
+    { id: 'attention', score: part(A.correct, A.timeMs, 5000, 15000) },
+    { id: 'memory', score: part(M.correct / 3, M.timeMs, 6000, 18000) },
+    { id: 'reaction', score: Math.max(0, speed - Math.min(30, R.early * 10)) }
+  ];
+  var best = out[0], low = out[0], sum = 0;
+  out.forEach(function (x) { sum += x.score; if (x.score > best.score) best = x; if (x.score < low.score) low = x; });
+  var score = Math.round(sum / 3);
+  var result = score >= 67 ? 'recommended' : score >= 34 ? 'caution' : 'risk_errors_at_start';
+  var note = result !== 'recommended' ? 'Ниже всего: ' + MVP.NAMES[low.id]
+    : low.score < MVP.WEAK ? 'Слабее всего: ' + MVP.NAMES[low.id] : 'Заметных замечаний нет';
+  return { score: score, result: result, attention: note, best: best.id, tasks: out };
+}
+
+/* db = {s: сессии, e: события, a: журнал операций, anon: счётчик}; env = {now, rnd, keys} */
+function mvpHandle(p, db, env) {
+  var now = env.now(), fail = function (e) { return { ok: false, error: e }; };
+  p = p && typeof p === 'object' ? p : {};
+  var role = null;
+  if (typeof p.key === 'string' && p.key) ['recruiter', 'manager', 'admin'].forEach(function (r) { if (env.keys[r] && p.key === env.keys[r]) role = r; });
+  var ev = function (s, name, ts, device) {
+    db.e.push({ sid: s.sessionId, version: s.version, e: name, ts: ts || now, dev: device || String(p.device || 'unknown').slice(0, 10), channel: s.channel, group: s.group });
+  };
+  var has = function (s, name) { return db.e.some(function (x) { return x.sid === s.sessionId && x.e === name && x.ts >= s.issuedAt; }); };
+  var byTok = function (t) { return typeof t === 'string' && t.length >= 8 ? db.s.find(function (s) { return s.token === t; }) : null; };
+  var byId = function (id) { return db.s.find(function (s) { return s.sessionId === id; }); };
+  var late = function (s) { return s.status !== 'completed' && s.status !== 'declined' && s.expiresAt < now; };
+  var timeout = function (s) { if (s.status === 'started' && late(s) && !has(s, 'test_timeout')) ev(s, 'test_timeout', Math.max(s.expiresAt, s.issuedAt), 'system'); };
+  var view = function (s) {
+    var v = { sessionId: s.sessionId, candidateCode: s.candidateCode, area: s.area, status: late(s) ? 'expired' : s.status, group: s.group, version: s.version };
+    if (s.status === 'completed') {
+      v.score = s.score; v.result = s.result; v.attention = s.attention; v.best = s.best; v.completedAt = s.completedAt;
+      v.placedZone = s.placedZone; v.outcome = s.outcome; v.tasks = s.tasks;
+      if (role !== 'recruiter') delete v.tasks;
+      if (MVP.SHADOW && role !== 'admin') { ['score', 'result', 'attention', 'best', 'tasks'].forEach(function (k) { delete v[k]; }); v.hidden = true; }
+    }
+    return v;
+  };
+  var issue = function (s) { s.token = env.rnd(16); s.issuedAt = now; s.expiresAt = now + MVP.HOURS * 36e5; s.status = 'issued'; s.consent = ''; };
+  var link = function (s) { return { ok: true, sessionId: s.sessionId, token: s.token, expiresAt: s.expiresAt }; };
+  var staff = role === 'recruiter' || role === 'manager', s, r;
+
+  switch (p.action) {
+    case 'sweep':
+      db.s.forEach(timeout); return { ok: true };
+
+    case 'createSession':
+      if (role !== 'recruiter') return fail('forbidden');
+      if (!/^[A-ZА-ЯЁ]{1,3}-[A-ZА-ЯЁ]?\d{1,4}$/.test(String(p.candidateCode || ''))) return fail('bad_code');
+      if (p.area && MVP.AREAS.indexOf(p.area) < 0) return fail('bad_area');
+      s = { sessionId: 'S-' + env.rnd(6), candidateCode: p.candidateCode, area: p.area || MVP.AREAS[0], channel: 'Вручную', version: MVP.RULES,
+        group: p.test ? 'technical' : 'protocol', help: '', tasks: [], placedZone: '', outcome: '' };
+      issue(s); db.s.push(s); ev(s, 'link_issued'); return link(s);
+
+    case 'reissue':
+      if (role !== 'recruiter') return fail('forbidden');
+      s = byId(p.sessionId); if (!s) return fail('not_found');
+      if (s.status === 'completed') return fail('already_completed');
+      timeout(s); issue(s); ev(s, 'link_reissued'); return link(s);
+
+    case 'open': case 'consent': case 'start': case 'submit':
+      s = byTok(p.token); if (!s) return fail('invalid_link');
+      if (late(s)) { timeout(s); if (p.action === 'open') ev(s, 'link_expired'); return fail('expired'); }
+      if (p.action === 'open') {
+        if (s.status === 'completed') return fail('already_completed');
+        if (s.status === 'declined') return fail('declined');
+        ev(s, s.status === 'started' ? 'test_interrupted' : 'link_opened');
+        return { ok: true, sessionId: s.sessionId, version: s.version, area: s.area, status: s.status };
+      }
+      if (p.action === 'consent') {
+        if (s.status !== 'issued' && s.status !== 'consented') return fail(s.status === 'completed' ? 'already_completed' : 'bad_state');
+        s.consent = p.accepted === true ? 'yes' : 'no'; s.status = p.accepted === true ? 'consented' : 'declined';
+        ev(s, p.accepted === true ? 'consent_given' : 'consent_declined'); return { ok: true, accepted: p.accepted === true };
+      }
+      if (s.consent !== 'yes') return fail('no_consent');
+      if (p.action === 'start') {
+        if (s.status === 'completed') return fail('already_completed');
+        if (s.status !== 'started') { s.status = 'started'; ev(s, 'test_started'); }
+        return { ok: true };
+      }
+      if (s.status === 'consented') return fail('not_started');
+      var body = JSON.stringify(p.tasks || null);
+      if (s.status === 'completed') return s.body === body ? { ok: true, duplicate: true } : fail('already_completed');
+      r = mvpScore(p.tasks);
+      if (!r) { ev(s, 'test_incomplete'); return fail('incomplete'); }
+      s.score = r.score; s.result = r.result; s.attention = r.attention; s.best = r.best; s.tasks = r.tasks;
+      s.body = body; s.status = 'completed'; s.completedAt = now; ev(s, 'test_completed'); return { ok: true };
+
+    case 'card':
+      if (!staff) return fail('forbidden');
+      s = byId(p.sessionId); if (!s) return fail('not_found');
+      if (s.status === 'completed') ev(s, 'result_viewed');
+      return { ok: true, role: role, card: view(s) };
+
+    case 'list':
+      if (!role) return fail('forbidden');
+      return { ok: true, role: role, items: db.s.map(view) };
+
+    case 'place': case 'outcome':
+      if (!staff) return fail('forbidden');
+      s = byId(p.sessionId); if (!s) return fail('not_found');
+      if (s.status !== 'completed') return fail('not_completed');
+      if (p.action === 'place') {
+        if (!Object.keys(MVP.ZONES).some(function (k) { return MVP.ZONES[k] === p.zone; })) return fail('bad_zone');
+        s.placedZone = p.zone; ev(s, 'placed');
+      } else {
+        if (p.value !== 'ok' && p.value !== 'fail') return fail('bad_value');
+        s.outcome = p.value; ev(s, 'outcome_' + p.value);
+      }
+      return { ok: true };
+
+    case 'event':
+      if (role !== 'recruiter') return fail('forbidden');
+      if (['link_sent_marked', 'link_sent_reminder_requested'].indexOf(p.event) < 0) return fail('bad_event');
+      s = byId(p.sessionId); if (!s) return fail('not_found');
+      ev(s, p.event); return { ok: true };
+
+    case 'help':
+      if (role !== 'recruiter') return fail('forbidden');
+      s = byId(p.sessionId); if (!s) return fail('not_found');
+      s.help = p.value === 'yes' || p.value === 'no' ? p.value : ''; return { ok: true };
+
+    case 'journal':
+      if (role !== 'recruiter' && role !== 'admin') return fail('forbidden');
+      db.s.forEach(timeout);
+      var help = {}; db.s.forEach(function (x) { help[x.sessionId] = x.help; });
+      return { ok: true, anon: db.anon || 0, rows: db.e.map(function (x) { return [x.sid, x.version, x.e, new Date(x.ts).toISOString(), x.dev, x.channel, x.group, help[x.sid] || '']; }) };
+
+    case 'deleteProfile':
+      if (role !== 'admin') return fail('forbidden');
+      if (p.mode !== 'delete' && p.mode !== 'anonymize') return fail('bad_mode');
+      s = byId(p.sessionId); if (!s) return fail('not_found');
+      if (p.mode === 'anonymize' && s.status === 'completed') db.anon = (db.anon || 0) + 1;   // остаётся только общий счётчик
+      db.s.splice(db.s.indexOf(s), 1);
+      db.e = db.e.filter(function (x) { return x.sid !== p.sessionId; });
+      db.a.push({ ts: now, actor: 'admin', action: p.mode, requestId: 'R-' + env.rnd(8) });
+      return { ok: true };
+
+    case 'audit':
+      if (role !== 'admin') return fail('forbidden');
+      return { ok: true, anon: db.anon || 0, items: db.a.slice(-50).reverse() };
+  }
+  return fail('unknown_action');
+}
+/* === КОНЕЦ ОБЩЕГО ЯДРА === */
+
+const CONFIG={
+  API_URL:'',                       // в демонстрации пусто: сервера нет, данные остаются в браузере
+  BUILD:MVP.BUILD, RULES:MVP.RULES, zones:MVP.ZONES, traineeMode:MVP.MODE, areas:MVP.AREAS,
+  DEMO:true                         // демонстрация: примеры, подсказки, один браузер
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dev=()=>{const u=navigator.userAgent||'';
+  if(/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)||(/Android/i.test(u)&&!/Mobi/i.test(u)))return 'tablet';
+  return /Mobi|Android|iPhone/i.test(u)?'phone':'desktop'};
+const TOKEN=new URLSearchParams(location.search).get('t');
+const HOME=location.href.split(/[?#]/)[0];
+const RES={recommended:['Рекомендован','var(--g)'],caution:['С оговорками','var(--y)'],risk_errors_at_start:['Риск ошибок на старте','var(--r)']};
+const ST={issued:'Ссылка выдана',consented:'Согласие получено',declined:'Отказ от согласия',started:'Проходит проверку',completed:'Проверка пройдена',expired:'Ссылка просрочена'};
+const HIDDEN='Теневой режим: результат скрыт до конца пилота.';
+const NOTREF='Не основание для отказа. Не про допуск к оборудованию.';
+const riskLine=r=>r==='risk_errors_at_start'?'<div class="notref">'+NOTREF+'</div>':'';
+const TN={attention:'Внимательность',memory:'Запоминание инструкции',reaction:'Скорость реакции'};
+const dot=r=>RES[r]?'<span class="dot" style="background:'+RES[r][1]+'"></span>'+RES[r][0]:'—';
+
+/* ---------- API ---------- */
+async function api(p){
+  p=Object.assign({device:dev()},p);
+  if(CONFIG.API_URL){try{const r=await fetch(CONFIG.API_URL,{method:'POST',body:JSON.stringify(p)});return await r.json();}catch(e){return {ok:false,error:'network'}}}
+  return LOCAL(p);
+}
+const LKEYS={recruiter:'rec-demo',manager:'mgr-demo',admin:'adm-demo'};
+const LDB='mvp_demo_1';
+function LOCAL(p){
+  let d=null;try{d=JSON.parse(localStorage.getItem(LDB))}catch(e){}
+  d=d||{s:[],e:[],a:[],anon:0};
+  const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+  const o=mvpHandle(p,d,{now:()=>Date.now(),rnd,keys:LKEYS});
+  try{localStorage.setItem(LDB,JSON.stringify(d))}catch(e){return {ok:false,error:'storage'}}
+  return o;
+}
+
+/* ---------- Кандидат ---------- */
+const C={step:'load',err:null,t:{},timer:null,resumed:false};
+/* Ответы завершённых заданий лежат на устройстве кандидата до отправки: после обрыва проверка продолжается. */
+const PKEY='mvp_progress_'+TOKEN;
+const keep=()=>{try{localStorage.setItem(PKEY,JSON.stringify({t0:C.t.t0,res:C.t.res}))}catch(e){}};
+const saved=()=>{try{return JSON.parse(localStorage.getItem(PKEY))}catch(e){return null}};
+const forget=()=>{try{localStorage.removeItem(PKEY)}catch(e){}};
+const tabletMode=()=>dev()==='tablet'||location.search.indexOf('tablet=1')>=0;
+function P(inner,showCount){return '<div class="phone'+(tabletMode()?' tab':'')+'">'+(showCount?'<div class="bar"><i style="width:'+(showCount*33.3)+'%"></i></div><div class="ph">Задание '+showCount+' из 3</div>':'')+inner+'</div>'}
+function candDraw(){
+  const s=C.step;let h='';
+  if(s==='load')h=P('<div class="box h120">Открываем проверку…</div>');
+  else if(s==='error'){const m={invalid_link:'В демонстрации данные хранятся в одном браузере, поэтому ссылка открывается только там, где её создали. Начните демонстрацию на этом устройстве.',expired:'Срок действия ссылки истёк. Попросите рекрутера прислать новую.',already_completed:'Эта проверка уже пройдена. Повторно проходить не нужно.',declined:'Вы отказались от проверки. Если передумали, попросите рекрутера прислать новую ссылку.',storage:'Браузер не даёт сохранить данные. Откройте ссылку в обычном окне Chrome или Safari.',incomplete:'Ответы не удалось принять. Попросите рекрутера прислать новую ссылку.',no_consent:'Без согласия проверку пройти нельзя.',network:'Нет связи с сервером. Проверьте интернет и обновите страницу.',busy:'Сервер занят. Обновите страницу через минуту.',bad_state:'Проверка уже начата. Обновите страницу.',not_started:'Проверка не была начата. Откройте ссылку заново.'};
+    h=P('<div class="box h120">!</div><h2>Проверка недоступна</h2><div class="ph">'+esc(m[C.err]||'Что-то пошло не так. Попробуйте позже.')+'</div><div class="sp"></div><a class="btn big pri" style="text-align:center" href="'+HOME+'">На главную демонстрации</a>')}
+  else if(s==='consent')h=P('<h2>Короткая проверка</h2><div class="ph">3 коротких задания, до 5 минут. Результат не используется для решения о найме.</div>'
+    +'<details><summary>Условия участия и обработки данных</summary><div class="ph" style="margin-top:6px">Это демонстрация учебного проекта. Участие добровольное, остановиться можно в любой момент. Не указывайте настоящие имя и телефон: они не нужны. Сохраняются случайный код, ответы в трёх заданиях и время прохождения. Данные остаются в этом браузере и никуда не отправляются. Удалить их можно кнопкой «Сбросить демонстрацию» на главной странице. Запись экрана и голоса не ведётся.</div></details>'
+    +'<label class="chk"><input type="checkbox" id="cc" onchange="$(\'#b0\').disabled=!this.checked"><span>Согласен участвовать и на обработку данных на этих условиях</span></label>'
+    +'<div class="sp"></div><button id="b0" class="btn big pri" disabled onclick="candConsent(true)">Согласен и начать</button><button class="btn big" onclick="candConsent(false)">Не согласен</button>');
+  else if(s==='resume'){const p=saved(),n=p&&p.res?Object.keys(p.res).length:0;h=P('<div class="box h120">↻</div><h2>Продолжим проверку</h2><div class="ph">'+(n?'Готово заданий: '+n+' из 3. Ответы сохранены на этом устройстве.':'Связь прервалась до конца первого задания, начнём с него.')+'</div><div class="sp"></div><button class="btn big pri" onclick="candResume()">Продолжить</button>')}
+  else if(s==='declined')h=P('<div class="box h120">—</div><h2>Вы отказались от проверки</h2><div class="ph">Это ваше право. Сообщите рекрутеру, если передумаете.</div>');
+  else if(s==='intro')h=P('<h2>Как это работает</h2><ol class="steps"><li><b>Найти отличие</b><span>Образец A-1234, среди плиток есть A-1239. Нажать на неё.</span></li><li><b>Запомнить порядок</b><span>Показали ● ▲ ■. Дождаться конца показа и нажать ● ▲ ■.</span></li><li><b>Нажать, когда потемнеет</b><span>Три раза. Раньше времени не нажимать.</span></li></ol><div class="ph">Если связь прервётся, откройте ту же ссылку: проверка продолжится. Можно проходить на телефоне или планшете.</div><div class="sp"></div><button class="btn big pri" onclick="candStart()">Начать</button>');
+  else if(s==='t1'){const T=C.t.t1;h=P('<h2>Найдите отличие</h2><div class="box">Образец: '+T.base+'</div><div class="grid">'+T.tiles.map((x,i)=>'<button class="tile'+(T.sel===i?' sel':'')+'" onclick="t1sel('+i+')">'+x+'</button>').join('')+'</div><div class="acts"><button class="btn" onclick="t1sel(null)">Сбросить</button></div><div class="sp"></div><button class="btn big pri" '+(T.sel===null?'disabled':'')+' onclick="t1done()">Далее</button>',1)}
+  else if(s==='t2show')h=P('<h2>Запомните порядок</h2><div class="box h120" style="font-size:42px">'+C.t.t2.seq.join(' ')+'</div><div class="ph">Дождитесь конца показа: картинка исчезнет через 3 секунды</div>',2);
+  else if(s==='t2'){const T=C.t.t2;h=P('<h2>Повторите порядок</h2><div class="box">Нажато: '+(T.taps.join(' ')||'—')+'</div><div class="row3">'+['●','■','▲'].map(x=>'<button class="shape" '+(T.taps.length>=3?'disabled':'')+' onclick="t2tap(\''+x+'\')">'+x+'</button>').join('')+'</div><div class="acts" style="justify-content:center"><button class="btn" onclick="t2reset()">Сбросить</button></div><div class="sp"></div><button class="btn big pri" '+(T.taps.length<3?'disabled':'')+' onclick="t2done()">Далее</button>',2)}
+  else if(s==='t3'){const T=C.t.t3;let b;
+    if(T.ph==='wait')b='<button class="box h120" style="width:100%;font-size:18px" onclick="t3early()">Ждите…</button>';
+    else if(T.ph==='go')b='<button class="box h120" style="width:100%;font-size:22px;background:var(--dark);color:#fff" onclick="t3hit()">НАЖМИ</button>';
+    else b='<div class="box h120">Готово</div>';
+    h=P('<h2>Нажмите, когда блок потемнеет</h2><div class="ph">Нажатие '+Math.min(T.ms.length+1,3)+' из 3</div>'+b+'<div class="err">'+esc(T.msg||'')+'</div><div class="sp"></div><button class="btn big pri" '+(T.ph==='done'?'':'disabled')+' onclick="candFinish()">Завершить</button>',3)}
+  else if(s==='sending')h=P('<div class="box h120">Отправляем результат…</div>');
+  else if(s==='retry')h=P('<div class="box h120">!</div><h2>Не удалось отправить</h2><div class="ph">Ответы сохранены на этом экране. Проверьте интернет и нажмите «Отправить ещё раз». Не закрывайте страницу.</div><div class="sp"></div><button class="btn big pri" onclick="candSend()">Отправить ещё раз</button>');
+  else if(s==='thanks')h=P('<div class="box h120">✓</div><h2>Спасибо, проверка пройдена</h2><div class="ph">Результат получит рекрутер. Он свяжется с вами по телефону или в мессенджере. Решение принимает человек, а не программа.</div><div class="sp"></div><div class="demo">На этом путь кандидата заканчивается, балл он не видит. В демонстрации можно перейти на сторону рекрутера.<a class="btn pri" href="'+HOME+'?card='+encodeURIComponent(C.sid||'')+'">Посмотреть результат как рекрутер</a></div>');
+  $('#app').innerHTML=h;
+}
+async function candInit(){
+  candDraw();let r;try{r=await api({action:'open',token:TOKEN})}catch(e){r={ok:false,error:'network'}}
+  if(!r.ok){C.err=r.error;C.step='error';return candDraw()}
+  C.sid=r.sessionId;
+  if(r.status==='started'){C.step='resume';return candDraw()}
+  C.step=r.status==='consented'?'intro':'consent';candDraw();
+}
+async function candConsent(a){const r=await api({action:'consent',token:TOKEN,accepted:a});if(!r.ok){C.err=r.error;C.step='error';return candDraw()}C.step=a?'intro':'declined';candDraw()}
+async function candStart(){const r=await api({action:'start',token:TOKEN});if(!r.ok){C.err=r.error;C.step='error';return candDraw()}C.t={t0:Date.now(),res:{}};keep();t1init()}
+function candResume(){const p=saved();C.t={t0:p&&p.t0||Date.now(),res:p&&p.res||{}};const R=C.t.res;if(!R.attention)t1init();else if(!R.memory)t2init();else if(!R.reaction)t3init();else{C.step='sending';candDraw();candSend()}}
+const rint=n=>Math.floor(Math.random()*n);
+function t1init(){const b=1000+rint(8900),pos=rint(6),alt=b+1+rint(8);const tiles=[];for(let i=0;i<6;i++)tiles.push('A-'+(i===pos?alt:b));C.t.t1={base:'A-'+b,tiles,pos,sel:null,st:Date.now()};C.step='t1';candDraw()}
+function t1sel(i){C.t.t1.sel=i;candDraw()}
+function t1done(){const T=C.t.t1,ms=Date.now()-T.st;C.t.res.attention={id:'attention',timeMs:ms,correct:T.sel===T.pos?1:0};keep();t2init()}
+function t2init(){const a=['●','■','▲'];for(let i=2;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}C.t.t2={seq:a,taps:[],st:0};C.step='t2show';candDraw();C.timer=setTimeout(()=>{C.t.t2.st=Date.now();C.step='t2';candDraw()},3000)}
+function t2tap(x){C.t.t2.taps.push(x);candDraw()}
+function t2reset(){C.t.t2.taps=[];candDraw()}
+function t2done(){const T=C.t.t2,ms=Date.now()-T.st;let k=0;T.taps.forEach((x,i)=>{if(x===T.seq[i])k++});C.t.res.memory={id:'memory',timeMs:ms,correct:k};keep();t3init()}
+function t3init(){C.t.t3={ph:'wait',ms:[],early:0,msg:'',t0:0};t3wait()}
+function t3wait(){const T=C.t.t3;T.ph='wait';C.step='t3';candDraw();clearTimeout(C.timer);C.timer=setTimeout(()=>{T.ph='go';T.t0=Date.now();T.msg='';candDraw()},1500+Math.random()*1500)}
+function t3early(){clearTimeout(C.timer);C.t.t3.early++;C.t.t3.msg='Слишком рано. Отсчёт начат заново: дождитесь тёмного блока';t3wait()}
+function t3hit(){const T=C.t.t3;T.ms.push(Date.now()-T.t0);T.msg='';if(T.ms.length>=3){T.ph='done';candDraw()}else t3wait()}
+function candFinish(){const T=C.t.t3;C.t.res.reaction={id:'reaction',attempts:T.ms.slice(0,3),early:T.early};keep();C.step='sending';candDraw();candSend()}
+async function candSend(){const R=C.t.res;let r;try{r=await api({action:'submit',token:TOKEN,tasks:[R.attention,R.memory,R.reaction]})}catch(e){r={ok:false,error:'network'}}
+  if(r.ok||r.error==='already_completed'){forget();C.step='thanks';candDraw()}else if(r.error==='network'||r.error==='busy'||r.error==='server_error'||!r.error){C.step='retry';candDraw()}else{C.err=r.error;C.step='error';candDraw()}}
+
+/* ---------- Сотрудники ---------- */
+const S={role:'home',view:'list',cur:null,items:[],link:null,msg:'',sel:null};
+const ROLES=[['home','О демонстрации'],['recruiter','Рекрутер'],['manager','Начальник смены'],['hr','HR-директор (пример)'],['admin','Администратор']];
+const keyOf=r=>sessionStorage.getItem('k_'+r)||(CONFIG.API_URL?'':LKEYS[r]);
+function navDraw(){$('#nav').innerHTML=ROLES.map(r=>'<button class="tab'+(S.role===r[0]?' on':'')+'" onclick="goRole(\''+r[0]+'\')">'+r[1]+'</button>').join('')}
+function goRole(r){S.role=r;S.view='list';S.cur=null;staffDraw()}
+function setKey(){const v=$('#kk').value.trim();if(v){sessionStorage.setItem('k_'+S.role,v);staffDraw()}}
+function keyForm(){return '<div class="desk"><h3>Вход: '+esc(ROLES.find(r=>r[0]===S.role)[1])+'</h3><div class="f"><input type="password" id="kk" placeholder="ключ роли"><button class="btn pri" onclick="setKey()">Войти</button></div><div class="note">Ключ выдаёт администратор стенда (свойства скрипта).</div></div>'}
+const dt=x=>x?new Date(x).toLocaleString('ru-RU'):'—';
+const BEST={attention:'на внимательность',memory:'на запоминание инструкции',reaction:'на скорость реакции'};
+function recTxt(c){if(c.hidden)return {zone:'',mode:'',why:''};const risk=c.result==='risk_errors_at_start';return {zone:risk?'':CONFIG.zones[c.best]||'—',mode:risk?CONFIG.traineeMode:'',why:risk?'':'лучше всего справился с заданием '+(BEST[c.best]||'')}}
+async function staffDraw(){
+  navDraw();const r=S.role;
+  if(r==='home')return $('#app').innerHTML=homeView();
+  if(r==='hr')return $('#app').innerHTML=hrView();
+  if(!keyOf(r))return $('#app').innerHTML=keyForm();
+  if(r==='recruiter'&&S.view==='new')return $('#app').innerHTML=newView();
+  if(r==='recruiter'&&S.view==='link')return $('#app').innerHTML=linkView();
+  if(r==='recruiter'&&S.view==='card')return cardView();
+  const l=await api({action:'list',key:keyOf(r)});
+  if(!l.ok){sessionStorage.removeItem('k_'+r);return $('#app').innerHTML='<div class="desk"><div class="err">Нет доступа ('+esc(l.error)+').</div>'+keyForm()+'</div>'}
+  S.items=l.items;$('#app').innerHTML=r==='recruiter'?recList():r==='manager'?mgrList():await dashboard()+admList(await api({action:'audit',key:keyOf('admin')}));
+}
+function recList(){
+  const rows=S.items.map(c=>'<tr><td>'+esc(c.candidateCode)+'</td><td>'+esc(c.area)+'</td><td>'+esc(ST[c.status]||c.status)+'</td><td>'+(c.status==='completed'?(c.hidden?'скрыт':dot(c.result)+' · '+c.score+riskLine(c.result)):'—')+'</td><td>'
+    +(c.status==='completed'?'<button class="btn sm pri" onclick="openCard(\''+c.sessionId+'\')">Открыть карточку</button> ':'<button class="btn sm" onclick="reissue(\''+c.sessionId+'\')">Новая ссылка</button>')+'</td></tr>').join('');
+  return '<div class="desk"><h3>Кандидаты</h3><div class="acts" style="margin:0 0 10px"><button class="btn pri" onclick="S.view=\'new\';staffDraw()">Отправить проверку</button><button class="btn" onclick="staffDraw()">Обновить</button></div>'
+   +(S.items.length?'<div class="wrap"><table class="cards"><tr><th>Код</th><th>Площадка</th><th>Статус</th><th>Результат</th><th></th></tr>'+rows+'</table></div>':'<div class="box h120">Пока нет проверок. Нажмите «Отправить проверку».</div>')+'<div class="note">K-01, K-02 и K-03 — вымышленные примеры. Имена и контакты не вводятся.</div></div>'}
+const nextCode=()=>{const n=S.items.map(i=>+((/^K-(\d+)$/.exec(i.candidateCode)||[])[1]||0));return 'K-'+String(Math.max(0,...n)+1).padStart(2,'0')};
+function newView(){return '<div class="desk"><h3>Отправить проверку после звонка</h3><div class="f"><label>Код кандидата <input type="text" id="nc" value="'+nextCode()+'" size="8"></label>'
+  +'<label>Площадка <select id="na">'+CONFIG.areas.map(a=>'<option>'+a+'</option>').join('')+'</select></label></div>'
+  +'<div class="f"><label>Компания <input type="text" id="nco" placeholder="как назвали в звонке" value="'+esc(S.co||'Склад «Пример»')+'"></label><label>Имя рекрутера <input type="text" id="nre" value="'+esc(S.re||'Анна')+'"></label></div>'
+  +'<input type="checkbox" id="tech" checked hidden>'
+  +'<div class="acts"><button class="btn pri" onclick="mkSession()">Создать ссылку</button><button class="btn" onclick="S.view=\'list\';staffDraw()">Назад</button></div><div class="note">Не вводите имя, телефон или другие данные кандидата. Компания и имя рекрутера попадают только в текст сообщения и не сохраняются.</div><div class="err" id="ne"></div></div>'}
+async function mkSession(){S.co=$('#nco').value.trim();S.re=$('#nre').value.trim();
+  if(!S.co||!S.re){$('#ne').textContent='Укажите компанию и имя рекрутера: без них ссылку принимают за спам.';return}
+  const r=await api({action:'createSession',key:keyOf('recruiter'),candidateCode:$('#nc').value.trim().toUpperCase(),area:$('#na').value,test:$('#tech').checked?1:0});
+  if(!r.ok){$('#ne').textContent=r.error==='bad_code'?'Код должен выглядеть так: K-01. Имя вводить нельзя.':'Ошибка: '+r.error;return}setLink(r)}
+async function reissue(id){const r=await api({action:'reissue',key:keyOf('recruiter'),sessionId:id});if(!r.ok)return alert('Ошибка: '+r.error);setLink(r)}
+function setLink(r){const base=location.href.split('?')[0];S.link=base+'?t='+r.token;
+  S.msg='Здравствуйте! Это '+(S.co||'[компания]')+'. Вам звонил рекрутер '+(S.re||'[имя]')+'. Короткая проверка, до 5 минут, с телефона: '+S.link;S.cur=r.sessionId;S.view='link';staffDraw()}
+function linkView(){return '<div class="desk"><h3>Ссылка готова</h3><textarea id="lm">'+esc(S.msg)+'</textarea><label class="chk"><input type="checkbox" id="rm"><span>Напомнить через 3 часа (отметка в журнале, напоминание рекрутер отправляет сам)</span></label>'
+  +'<div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="'+esc(S.link)+'">Открыть как кандидат</a><button class="btn" onclick="copyMsg(this)">Скопировать</button><button class="btn" onclick="markSent()">Отметить: отправлено</button><button class="btn" onclick="S.view=\'list\';staffDraw()">К списку</button></div>'
+  +'<div class="note">В демонстрации ссылка открывается только в этом браузере. Ссылка действует 72 часа. Доставку сообщения система не проверяет. Статус «отправлено» ставит человек.</div></div>'}
+function copyMsg(b){const t=$('#lm');const done=()=>{b.textContent='Скопировано'},old=()=>{t.select();try{document.execCommand('copy')?done():0}catch(e){}};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t.value).then(done,old):old()}
+async function markSent(){await api({action:'event',sessionId:S.cur,event:$('#rm').checked?'link_sent_reminder_requested':'link_sent_marked'});S.view='list';staffDraw()}
+async function openCard(id){S.cur=id;S.view='card';staffDraw()}
+
+async function cardView(){
+  const r=await api({action:'card',key:keyOf('recruiter'),sessionId:S.cur});if(!r.ok){S.view='list';return staffDraw()}
+  if(r.card.hidden)return $('#app').innerHTML='<div class="desk"><h3>Карточка · '+esc(r.card.candidateCode)+'</h3><p>'+HIDDEN+'</p><button class="btn" onclick="S.view=\'list\';staffDraw()">К списку</button></div>';
+  const c=r.card,rc=recTxt(c),col=RES[c.result]?RES[c.result][1]:'var(--mut)';
+  const lines=(c.tasks||[]).map(t=>'<div class="line3"><span>'+TN[t.id]+'</span><div class="bar"><i style="width:'+t.score+'%"></i></div><span>'+t.score+' из 100</span></div>').join('');
+  $('#app').innerHTML='<div class="desk"><h3>Карточка · '+esc(c.candidateCode)+' · '+esc(c.area)+'</h3><div class="score"><div class="big-dot" style="background:'+col+'">'+c.score+'</div><div><b>'+(RES[c.result]?RES[c.result][0]:'')+'</b>'+riskLine(c.result)+'<div class="ph">Балл из 100</div></div></div>'
+  +'<p><b>На что обратить внимание:</b> '+esc(c.attention)+'</p>'+lines
+  +(rc.mode?'<p><b>Рекомендация:</b> '+esc(rc.mode)+'. Участок выбирает начальник смены.</p>':'<p><b>Рекомендуемый участок:</b> '+esc(rc.zone)+'<br><b>Почему:</b> '+esc(rc.why)+'</p>')
+  +'<div class="legend"><span><span class="dot" style="background:var(--g)"></span>Рекомендован: 67 и выше. Хороший результат по заданиям; решение остаётся за человеком.</span><span><span class="dot" style="background:var(--y)"></span>С оговорками: 34–66. Есть слабое место; оно указано в строке «На что обратить внимание».</span><span><span class="dot" style="background:var(--r)"></span>Риск ошибок на старте: ниже 34. Сигнал для стажировки с наставником. '+NOTREF+' Допуск — по инструкции по охране труда.</span></div>'
+  +'<div class="acts"><button class="btn" onclick="S.view=\'list\';staffDraw()">К списку</button></div><div class="note">Результат помогает решению рекрутера, а не заменяет его. Пороги экспертные.</div></div>'}
+function mgrList(){
+  const rows=S.items.filter(c=>c.status==='completed').map(c=>{const rc=recTxt(c);
+   const act=c.placedZone?'Поставлен: '+esc(c.placedZone)+(c.outcome?' · '+(c.outcome==='ok'?'справился':'не справился'):' <button class="btn sm" onclick="outc(\''+c.sessionId+'\',\'ok\')">Справился</button> <button class="btn sm" onclick="outc(\''+c.sessionId+'\',\'fail\')">Не справился</button>')
+    :'<select id="z_'+c.sessionId+'">'+(rc.zone?'':'<option value="">выберите участок</option>')+Object.values(CONFIG.zones).map(z=>'<option'+(z===rc.zone?' selected':'')+'>'+z+'</option>').join('')+'</select> <button class="btn sm pri" onclick="place(\''+c.sessionId+'\')">Поставить на участок</button>';
+   return '<tr><td><b>'+esc(c.candidateCode)+'</b> · '+esc(c.area)+'</td><td>'+(c.hidden?'Пройдена':dot(c.result)+riskLine(c.result))+'</td><td>'+(c.hidden?HIDDEN:rc.mode?'<span class="tag">'+esc(rc.mode)+'</span>':'<b>'+esc(rc.zone)+'</b><br><span class="ph">Почему: '+esc(rc.why)+'</span>')+'</td><td>'+esc(c.attention)+'</td><td>'+act+'</td></tr>'}).join('');
+  return '<div class="desk"><h3>Новички · рекомендуемый участок</h3><div class="note" style="margin:0 0 10px">Рекомендация участка — подсказка. «Поставить на участок» — отметка в системе, а не допуск к оборудованию: допуск даётся по инструкции по охране труда.</div>'+(rows?'<div class="wrap"><table class="cards"><tr><th>Код</th><th>Проверка</th><th>Рекомендация</th><th>На что обратить внимание</th><th>Решение</th></tr>'+rows+'</table></div>':'<div class="box h120">Пока нет пройденных проверок.</div>')
+  +'<div class="note">Отметку «Справился / Не справился» ставьте через неделю. Баллы начальнику смены не показываются.</div></div>'}
+async function place(id){await api({action:'place',key:keyOf('manager'),sessionId:id,zone:$('#z_'+id).value});staffDraw()}
+async function outc(id,v){await api({action:'outcome',key:keyOf('manager'),sessionId:id,value:v});staffDraw()}
+function hrView(){return '<div class="desk"><h3>Ранние уходы, первые 3 месяца</h3><span class="tag">Демо-данные: пример, не результат пилота</span><div class="f"><label>Период <select><option>пример: янв–мар</option></select></label><label>Площадка <select><option>все (пример)</option><option>склад А (пример)</option></select></label></div>'
+  +'<table style="max-width:560px"><tr><th>Группа</th><th>n</th><th>Ранние уходы</th></tr><tr><td>Статус «Рекомендован»</td><td>100</td><td>12%</td></tr><tr><td>Статус «Риск ошибок на старте»</td><td>100</td><td>31%</td></tr></table>'
+  +'<p><b>Условная экономия (пример):</b> разница 19 уходов на 100 человек × 28 тыс. ₽ за ранний уход (допущение) ≈ 532 тыс. ₽. Причинность не заявляется, это иллюстрация экрана.</p><div class="note">Реальные данные даст только пилот.</div></div>'}
+function admList(a){
+  const rows=S.items.map(c=>'<tr><td>'+esc(c.candidateCode)+'</td><td>'+esc(c.sessionId)+'</td><td>'+esc(ST[c.status]||c.status)+'</td><td><button class="btn sm" onclick="adm(\''+c.sessionId+'\',\'anonymize\')">Обезличить</button> <button class="btn sm" onclick="adm(\''+c.sessionId+'\',\'delete\')">Удалить</button></td></tr>').join('');
+  const au=(a.items||[]).map(x=>'<tr><td>'+dt(x.ts)+'</td><td>'+esc(x.actor)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.requestId)+'</td></tr>').join('');
+  return '<div class="desk"><h3>Профили</h3>'+(rows?'<table class="cards"><tr><th>Код</th><th>ID</th><th>Статус</th><th>Действие</th></tr>'+rows+'</table>':'<div class="box h120">Нет профилей.</div>')
+  +'<h3 style="margin-top:18px">Журнал действий</h3><div class="ph">Обезличенных прохождений в общем счётчике: '+(a.anon||0)+'</div>'+(au?'<table><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Номер запроса</th></tr>'+au+'</table>':'<div class="ph">Записей пока нет</div>')+'</div>'}
+async function adm(id,mode){if(!confirm((mode==='delete'?'Удалить':'Обезличить')+' профиль '+id+'?'))return;const r=await api({action:'deleteProfile',key:keyOf('admin'),sessionId:id,mode});if(!r.ok)alert('Ошибка: '+r.error);staffDraw()}
+
+/* ---------- Демонстрация ---------- */
+function homeView(){return '<div class="desk home"><h2>Короткая проверка кандидата до пробной смены</h2>'
+  +'<p>Рекрутер отправляет кандидату ссылку после звонка. Кандидат за 3–5 минут выполняет три задания, рекрутер видит балл, статус и рекомендуемый участок.</p>'
+  +'<div class="acts"><button class="btn pri" onclick="demoRun()">Пройти проверку</button><button class="btn" onclick="goRole(\'recruiter\')">Посмотреть готовые примеры</button></div>'
+  +'<ol><li>Нажмите «Пройти проверку» и выполните три задания как кандидат.</li><li>На последнем экране перейдите к результату: так его видит рекрутер.</li><li>Откройте вкладку «Начальник смены»: там виден участок, а балла нет.</li></ol>'
+  +'<div class="note">Статус служит подсказкой и не является основанием для отказа. Пороги статусов заданы экспертно, связь балла с работой проверит пилот. Искусственный интеллект не используется.</div></div>'}
+async function demoRun(){const l=await api({action:'list',key:keyOf('recruiter')});S.items=l.items||[];
+  const r=await api({action:'createSession',key:keyOf('recruiter'),candidateCode:nextCode(),area:CONFIG.areas[0],test:1});
+  if(!r.ok)return alert('Браузер не даёт сохранить данные. Откройте страницу в обычном окне Chrome или Safari.');
+  location.href=HOME+'?t='+r.token}
+function demoReset(){if(!confirm('Удалить все данные демонстрации в этом браузере?'))return;
+  try{Object.keys(localStorage).filter(k=>k===LDB||k.indexOf('mvp_progress_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  location.href=HOME}
+/* Три вымышленных профиля, чтобы экраны не были пустыми. Балл считает то же ядро. */
+function demoSeed(){
+  try{if(localStorage.getItem(LDB))return}catch(e){return}
+  const d={s:[],e:[],a:[],anon:0};let t=Date.now()-36e5;
+  const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+  const go=(p,s)=>{t+=s*1000;return mvpHandle(Object.assign({device:'phone'},p),d,{now:()=>t,rnd,keys:LKEYS})};
+  [['K-01',214,[1,9000],[1,12000],[[700,760,740],1]],['K-02',262,[0,9000],[1,17000],[[900,980,940],1]],['K-03',176,[1,10000],[3,6000],[[420,460,440],0]]].forEach(([code,sec,a,m,r])=>{
+    const k=go({action:'createSession',key:LKEYS.recruiter,candidateCode:code,area:MVP.AREAS[0],test:1},60).token;
+    go({action:'open',token:k},40);go({action:'consent',token:k,accepted:true},20);go({action:'start',token:k},10);
+    go({action:'submit',token:k,tasks:[{id:'attention',correct:a[0],timeMs:a[1]},{id:'memory',correct:m[0],timeMs:m[1]},{id:'reaction',attempts:r[0],early:r[1]}]},sec)});
+  try{localStorage.setItem(LDB,JSON.stringify(d))}catch(e){}}
+
+/* ---------- Журнал и воронка (перенесены из MVP_09) ---------- */
+let LOG=[];
+function stats(rows){
+  const ids=new Map();for(const [id,,e,t,,,,help] of rows){if(!ids.has(id))ids.set(id,{help});const x=ids.get(id);if(x[e]==null)x[e]=Date.parse(t)}
+  const all=[...ids.values()],started=all.filter(x=>x.test_started!=null),done=started.filter(x=>x.test_completed>=x.test_started);
+  const times=done.map(x=>(x.test_completed-x.test_started)/1000).sort((a,b)=>a-b),n=times.length,known=all.filter(x=>x.help);
+  const rate=(a,b)=>b?a+' из '+b+' ('+Math.round(100*a/b)+'%)':'—';
+  return {'Выдано ссылок':all.length,'Открыли':rate(all.filter(x=>x.link_opened!=null).length,all.length),'Согласились':all.filter(x=>x.consent_given!=null).length,'Отказались':all.filter(x=>x.consent_declined!=null).length,
+    'Начали':started.length,'Завершили':rate(n,started.length),'Прерывались':started.filter(x=>x.test_interrupted!=null).length,'Не уложились в 72 часа':started.filter(x=>x.test_timeout!=null&&x.test_completed==null).length,
+    'Результат просмотрен':done.filter(x=>x.result_viewed>=x.test_completed).length,'Медиана времени, с':n?Math.round((times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2):'—','Без помощи':rate(known.filter(x=>x.help==='no').length,known.length)}}
+const toCsv=rows=>[['session_id','version','event','time_utc','device','channel','group','help_received'],...rows].map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+function downloadLog(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',toCsv(LOG)],{type:'text/csv;charset=utf-8'}));a.download='events.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function setHelp(id,v){await api({action:'help',key:keyOf('recruiter'),sessionId:id,value:v});staffDraw()}
+async function dashboard(){
+  const r=await api({action:'journal',key:keyOf('admin')});LOG=r.ok?r.rows:[];
+  const part=(g,name)=>{const d=LOG.filter(x=>x[6]===g),ids=[...new Map(d.map(x=>[x[0],x[7]]))];
+    return '<h4 style="margin:12px 0 4px">'+name+'</h4>'+(d.length?'<div class="funnel">'+Object.entries(stats(d)).map(([k,v])=>k+': <b>'+v+'</b>').join('<br>')+'</div>'
+     +(g==='protocol'&&keyOf('recruiter')?ids.map(([id,h])=>'<label class="f">'+esc(id)+' · помощь ведущего <select onchange="setHelp(\''+id+'\',this.value)">'+[['','нет данных'],['yes','была'],['no','не было']].map(o=>'<option value="'+o[0]+'"'+(o[0]===h?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>').join(''):''):'<div class="ph">Сессий пока нет</div>')};
+  return '<div class="desk" style="margin-bottom:12px"><h3>Воронка</h3>'+part('technical','Проверки в этом браузере')+'<div class="acts"><button class="btn" onclick="downloadLog()">Скачать events.csv</button></div></div>'}
+
+
+/* ---------- Запуск ---------- */
+$('#ver').textContent='Демонстрация MVP · учебный проект';
+$('#banner').style.display='flex';
+$('#banner').innerHTML='<span>Данные хранятся только в этом браузере. Не вводите настоящие имена и телефоны.</span>'+(TOKEN?'':'<button class="btn sm" onclick="demoReset()">Сбросить демонстрацию</button>');
+demoSeed();
+const CARD=new URLSearchParams(location.search).get('card');
+if(TOKEN){$('#nav').style.display='none';candInit()}
+else{if(CARD){S.role='recruiter';S.view='card';S.cur=CARD;history.replaceState(null,'',HOME)}staffDraw()}
+</script></body></html>
